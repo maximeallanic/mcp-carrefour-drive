@@ -9,6 +9,7 @@ import { selectStoreByPostalCode } from "./store.js";
 import { searchProducts, getProductDetails } from "./search.js";
 import { addToCart, removeFromCart, getCart, updateCartItemQuantity } from "./cart.js";
 import { getAvailableSlots, selectSlot } from "./slots.js";
+import { getCheckoutSummary, confirmAndPay } from "./checkout.js";
 import { closeBrowser } from "./browser.js";
 
 const server = new McpServer({
@@ -189,6 +190,24 @@ server.tool(
     };
   }
 );
+
+// --- Checkout ---
+
+server.tool("get_checkout_summary", {}, async () => {
+  const result = await getCheckoutSummary();
+  return {
+    content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+    isError: !result.success,
+  };
+});
+
+server.tool("confirm_and_pay", {}, async () => {
+  const result = await confirmAndPay();
+  return {
+    content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+    isError: !result.success,
+  };
+});
 
 // --- Lifecycle ---
 
